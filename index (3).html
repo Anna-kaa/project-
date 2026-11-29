@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трафик-Контроль: Спасение Центра</title>
+  <!-- относительные пути: обязательно для GitVerse Pages (каталог /site) -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="stat">
+        <span class="stat__label">Волна:</span>
+        <span class="stat__value" id="wave-count">1 / 5</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Городской бюджет:</span>
+        <span class="stat__value" id="budget-display">160</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Пропускная способность:</span>
+        <span class="stat__value" id="capacity-display">15</span>
+      </div>
+
+      <div class="hud__buttons">
+        <button class="btn btn--primary" id="start-wave-btn" type="button">Начать волну</button>
+        <button class="btn" id="pause-btn" type="button">Пауза</button>
+        <button class="btn" id="speed-btn" type="button">x1</button>
+        <button class="btn btn--ghost" id="restart-btn" type="button">Начать заново</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+
+      <!-- панель постройки/улучшения, позиционируется над выбранной площадкой -->
+      <div class="panel hidden" id="build-panel"></div>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay__box">
+          <h2 class="overlay__title" id="overlay-title">Город встал в 10-балльную пробку!</h2>
+          <p class="overlay__text" id="overlay-text"></p>
+          <button class="btn btn--primary" id="overlay-btn" type="button">Играть снова</button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <footer class="hints">
+      <span>Клик по площадке — постройка</span>
+      <span>Клик по объекту — улучшение и демонтаж</span>
+      <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> — быстрая постройка</span>
+      <span><kbd>Пробел</kbd> — старт волны</span>
+      <span><kbd>Esc</kbd> — снять выделение</span>
+      <span><kbd>P</kbd> — пауза</span>
+    </footer>
+  </div>
+
+  <!-- порядок важен: сначала настройки, потом логика -->
+  <script src="./config.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
