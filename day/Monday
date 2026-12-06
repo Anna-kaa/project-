@@ -1,0 +1,2 @@
+a='Monday'
+print(str(a)[-3]*4)
